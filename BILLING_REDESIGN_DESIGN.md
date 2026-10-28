@@ -5,7 +5,9 @@
 > `BILLING_REDESIGN_HANDOFF.md` as the working reference. This is still **design, not build.**
 >
 > **To resume:** *"Read BILLING_REDESIGN_DESIGN.md and let's continue the billing redesign."*
-> Pick up at **§9 "Not yet walked"** — that's where the walkthrough paused.
+> **2026-10-28:** the backtest spike in **§12** proved the Etere-by-contract approach against the
+> September 2026 book, and most of **§9** is now answered from the archived artifacts (§12.4).
+> The build plan lives in `tasks/todo.md`. Open questions for Lee are in §12.5.
 
 ---
 
@@ -250,7 +252,7 @@ Etere docs in ctv-orderentry: `.claude/documents/data-reference.md`,
 
 ---
 
-## 9. Not yet walked — RESUME HERE
+## 9. Not yet walked — (mostly answered in §12.4; remaining questions in §12.5)
 
 The walkthrough paused after affidavit creation. Still to cover:
 - **Affidavit numbering** (`YYMM-XXX`; regular 001–499, pre-bills 500+) — how/when assigned.
@@ -295,3 +297,94 @@ the oracle to prove the automation before it touches a live month:
   production/credits) to exercise the edge cases, not just the happy path.
 - This is the acceptance gate: the redesign is trustworthy when it **reproduces past months to the
   cent** (or every difference is explained and intended).
+
+---
+
+## 12. Backtest spike results — 2026-10-28 (WSL session)
+
+Environment facts: the Etere SQL Server (`100.85.38.72:1433`) is reachable from WSL, credentials
+come from `ctv-orderentry/.env` (`ETERE_DB_USER` / `ETERE_DB_PASSWORD`), and `C:\Work Temp\Billing`
+is mounted at `/mnt/c/Work Temp/Billing` (current book `Master Billing Sheet 2610.xlsm`, archive
+`Miscellany/` 2601–2609 plus yearly folders back to 2005). `M:` and `K:` are **not** mounted in WSL.
+So the engine can be built and backtested from either machine. Script: `scripts/backtest_spike_2609.py`.
+
+### 12.1 Method
+Oracle = the 2609 book's CLEANED tab grouped by col AB (84 contracts, 20 no-contract groups,
+48,643 rows, $229,016.14). For each contract: pull aired spots from Etere with the same join the
+Worldlink generator uses (`TPALINSE` → `trafficPalinse` → `CONTRATTIRIGHE`), date range = union of
+broadcast and calendar September (8/31–9/30), assign each spot's billing month from the contract's
+billing type, rate = `CONTRATTIRIGHE.IMPORTO` (halved for Top+Bottom bookend lines), compare spot
+count and gross per contract.
+
+### 12.2 Result
+| Outcome | Contracts |
+|---|---|
+| Count **and** gross exact | 70 / 84 |
+| Count exact, gross off by cents | 9 (all net-grossed agency orders) |
+| Count off by 1 (a PRD/PKG billing line, not an airing) | 4 (2738, 3048, 2996, 2998) |
+| Contract missing from Etere | 1 (2471) |
+| Count exact, gross wrong | 1 (3060 Wellpoint) |
+
+All 26 Worldlink contracts (Admin + DAL, ~41k rows) tie out exactly. The two WorldLink Broker Fee
+rows (CLEANED rows 5–6) reproduce to the cent from `−gross × (1 − 0.15) × 0.10` split Admin vs DAL.
+
+### 12.3 What each miss taught us (becomes a rule in the build)
+- **Rounding (resolves §6a).** CLEANED carries gross at full precision (`64.70588235…` = 55 / 0.85)
+  while Etere stores the rate rounded to cents (`64.71`). Rule verified on 2794, 2471, 2996:
+  `net = round(IMPORTO × (1 − fee), 2)`; `gross = net / (1 − fee)` kept unrounded (Decimal);
+  broker fee `T = gross − net`; `V = net`. Affidavit total = sum of lines; penny-reconcile at display.
+- **Billing lines.** PRD (production) and PKG (package placeholder, e.g. Imprenta "SEND BILL THIS
+  MONTH" at $0) never air and are not in Etere as lines — the "non-airing billable lines" query
+  returns nothing for September. Confirms §5 Step 1 manual slot; today they arrive via the logs
+  (MASTER tab rows with N in PRD/PKG/CRD/SVC/PRG).
+- **Stale contract numbers.** Contract 2471 no longer exists in Etere; CLEANED's col M line IDs
+  (76471…) belong to **2741** "IW Lexus 208 SFO 2607" (the order is re-contracted quarterly:
+  2372 → 2579 → 2741 → 2742). The log's col AB was a carried-over value. **Col M (Etere line ID) is
+  the reliable bridge from a log row to its contract** — reconciliation must flag AB ≠ owner(M).
+- **Per-spot type.** `CONTRATTIRIGHE.NEWTYPE` can be a catch-all list (Wellpoint:
+  `BART;COMS;PRGX;AV;BB;BNS;…`). Use `TPALINSE.NEWTYPE` on the aired row (clean COM/BNS), with
+  rate 0 → BNS (matches how Lee typed 2794's one $0 COM spot).
+- **Package contracts (open).** Wellpoint 3060: Etere rate 333.33/spot, but the book bills spots
+  at $0 with the rate in col R (spot value) — in 2609 and again in 2610 MASTER. The package charge
+  presumably bills as a PKG line elsewhere. Possible Etere marker: `FATTURAZIONE_PRINCIPALE = 0`
+  (64 of 525 recent contracts) — unverified. Needs Lee (§12.5).
+
+### 12.4 §9 items answered from the artifacts
+- **Affidavit numbering.** Macro walks tabs from the first affidavit to "MAKE SURE TO DO THIS!!!",
+  skips FORD TALLY, assigns `YYMM-NNN` in **tab order** to tabs whose D1 is empty, skips tabs already
+  numbered (pre-bills 5xx assigned by accounting earlier; a July pre-bill `2607-507` rode along in
+  the September book). 2609 tab order: regular contracts alphabetical by agency/client (001–054),
+  then Worldlink national/Admin (055–080), then TAC/DAL (081–086); paid programming (McHale, NKB)
+  took 500/501. Header cells: A1 invoice email, B1 "Affidavit", **D1 number**, F1 network title,
+  D3 client, L3 advertiser, D4 contact, D5/D6/F6/G6 address, L5 estimate, L6 billing type,
+  L7 cycle (15th), D8 phone, L8 market(s), L9 billing date (month end), D10+ emails, **L10 =
+  `=AB13`**, label row 12, spots from row 13.
+- **Affidavit footer.** Row after last spot: D "COPY LIST", I "Subtotals", `L=SUM(L13:Ln)`,
+  `P=SUM(P13:Pn)`; agency only: "Agency Commission" `O=0.15`, `P=Pn+1*O`; "Net Amount Due"
+  `P=sub−comm`; PAYMENT ADDRESS block (Crossings TV vs The Asian Channel + website); COMMENTS block
+  (merged B cells; Sagent's holds advertiser/campaign/order #); certification paragraph at bottom.
+- **CLEANED compile.** Macro copies every affidavit tab's data rows (date in col B) sequentially
+  under the persistent rows. Persistent rows in 2609: r2 Cornerstone Media Group ($40, CVC),
+  r3 Desert Media Partners ($204.25, CVC), r4 WorldLink Long Form PI ($0, DAL), r5–6 WorldLink
+  Broker Fees DNI (Admin −1,207.60; DAL −204.00). Col S in the book is the **1st** of the month
+  (data-reference says 15th — correct the doc). 48,643 rows; MASTER 13,159.
+- **Invoices / EDI.** Already rebuilt in Control Room: `src/business_logic/services/edi_billing.py`
+  + `/edi/billing` (spec `ctv-orderentry/tasks/edi-billing-redesign.md`, golden tests). It parses
+  the affidavit PDFs, fetches Etere post-logs, matches templates by Etere customer ID, emits TVB
+  `.txt` into `!!EDI/YYMM/`. The affidavit generator should hand it structured data instead of PDFs
+  later; no EDI work in this repo.
+- **Revenue sharing.** `!!Revenue Sharing/Revenue sharing.xlsm` = CLEANED rows filtered per partner
+  (VieTV, Nord, Fuji) feeding pivots. Pure consumer of CLEANED — unchanged by the redesign.
+- **"MAKE SURE TO DO THIS!!!"** = per-agency invoice/affidavit requirements (PO numbers, language
+  key, program names, "remove running total", campaign names). **Agency EDI and Billing Worksheet**
+  = agency EDI numbers + gross/net requirement. Together these seed the §4.6 thin overlay.
+- **Imprenta "DONT MAIL" tabs**: affidavit still generated and numbered for accounting, not sent —
+  a per-affidavit flag the overlay must carry.
+
+### 12.5 Open questions for Lee (do not block the build)
+1. Package contracts (Wellpoint 3060): what marks a contract as "spots at $0, bill the package",
+   and when/where does the PKG charge line get billed?
+2. Pre-bill numbers (5xx): where does accounting record them so the generator can skip/reuse them
+   (the `Invoices/` folder names? a list?).
+3. Source of the "do not mail" and "notarized" flags per affidavit — overlay file is proposed.
+4. Ford Tally: keep as a pivot over CLEANED, or drop?
