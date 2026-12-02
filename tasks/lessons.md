@@ -229,5 +229,6 @@ Lee approved on 2026-12-02 that the split does these steps. (a), (b) and (d): al
 
 ## End check: items Lee confirmed as correct (do not report again)
 **Rule:** In the end check of a book, do not report these as problems: (1) `IW Group Lexus` tabs with `Includes Make goods` in the comments box when the tab has no line marked as a makegood in col Q. (2) `Snoqualmie Casino`: an empty Estimate header (Etere has `Entertainment 2026`) and comments that are the traffic information text with dates of an earlier month.
-**Why:** Both were reported in the 2611 end check on 2026-12-02 (items 6 and 7). Lee looked at them and said they are fine.
+(3) A regular Dallas tab (`TAC - DART`) with the Crossings TV payment address block (901 H Street, Sacramento): this is correct; do not change the block and do not ask for an address check on it. (4) An empty Estimate header: an order does not always have an estimate, so blank is correct (in 2611: `Harrah's NorCal`, `TH Media - EQC`, `RWNYC PROD`). (5) An empty street address in the header: correct when the header has an email address (in 2611: the Ntooitive tabs, `RWNYC`, `RWNYC PROD`). Report a tab only when it has no address and no email.
+**Why:** These were reported in the 2611 end check on 2026-12-02 (items 6 to 10). Lee looked at them and said they are fine.
 **How to apply:** In each end check. Do not change these on kept tabs: keep Lee's Lexus comments and the Snoqualmie header and comments as they are. Lee did not give the reason, so do not extend this to other clients.
