@@ -125,3 +125,9 @@ Rules derived from corrections during development. Review at session start.
 **Rule:** Name the Harrah's Northern California airtime tab `Harrah's NorCal` and its production tab `Harrah's PROD`. Do not put the contract number in the name.
 **Why:** In the first split test (2611 book) the tabs got the fallback names `Harrah's 3231` and `Harrah's 3231 PROD`. Lee renamed them on 2026-12-02 during the final pass.
 **How to apply:** In each split. In general, Lee's tab names are a short description of the client (and of the market, advertiser or estimate when one client has more than one tab). `<name> <contract>` is the last fallback only; for a direct client with one airtime tab, a short client name is better than the contract number.
+
+
+## Production invoice lines use the format of the SAMPLE PRODUCTION INVOICE line
+**Rule:** Each line of a production (`PROD`) tab must have the cell formats of the line on the blue template tab `SAMPLE PRODUCTION INVOICE` (row 13, cols A-AC). Copy the formats of that row onto each line of the PROD tab (paste formats only; keep the values). Do not change the template tab.
+**Why:** Lee stated this on 2026-12-02. In the first split test the PROD lines kept the formats of the MASTER rows. Compared with the sample line, two columns were different: col B was `m/d/yy` (sample: `mmm-yy`, shows `Nov-26`) and col U was `0` (sample: accounting `$` format). All other formats were equal (Calibri 11, centre, wrap text, no fill, no borders). `ACM PROD`, which Lee made by hand, agrees with the sample.
+**How to apply:** In each split, after the PROD lines are placed. Not confirmed by Lee: (1) the sample line has row height 50.25, but Lee said earlier the same day that production tabs are 45; use 45 until Lee says otherwise. (2) On the sample and on `ACM PROD`, col I (air time) is empty; the split lines have `BILLING LINE` there, as in MASTER. Do not clear col I until Lee confirms it.
