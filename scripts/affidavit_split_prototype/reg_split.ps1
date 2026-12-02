@@ -49,10 +49,13 @@ try {
     if ($null -eq $f) { throw "$($ws.Name): no footer" }
     $rc = HdrRow $ws $lbl 'Contract Number'; $re = HdrRow $ws $lbl 'Estimate'; $rm = HdrRow $ws $lbl 'Market'; $rb = HdrRow $ws $lbl 'Billing Type'; $ra = HdrRow $ws $lbl 'Advertiser'
     $fc = ($rc -gt 0) -and $ws.Cells($rc, 12).HasFormula; $fe = ($re -gt 0) -and $ws.Cells($re, 12).HasFormula
-    if ($f.Row -gt $lbl + 1) { [void]$ws.Rows("$($lbl+1):$($f.Row-1)").Delete() }
-    $a = $lbl + 1; $b = $lbl + $n; $ft = $b + 1
+    # Insert the new rows FIRST, then delete last month's rows. A range that points at the lines
+    # (the FORD TALLY pivot source, a filter range) then grows and shrinks with them. Delete-first
+    # collapses such a range to the label row and the pivot breaks.
+    $a = $lbl + 1; $b = $lbl + $n; $ft = $b + 1; $oldn = $f.Row - 1 - $lbl
     [void]$ws.Rows("${a}:$b").Insert(-4121)
     [void]$s.Range("A$($p.first):AC$($p.last)").Copy($ws.Range("A$a"))
+    if ($oldn -gt 0) { [void]$ws.Rows("$($b+1):$($b+$oldn)").Delete() }
     if ([string]$ws.Range("I$ft").Value2 -ne 'Subtotals') { throw "$($ws.Name): footer not at row $ft" }
     $ws.Range("A${a}:AC$b").Interior.Pattern = -4142
     if ($p.markets.Count -gt 1) {
