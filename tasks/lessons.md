@@ -161,6 +161,6 @@ Lee approved on 2026-12-02 that the split does these steps. (a), (b) and (d): al
 
 
 ## IW Group Lexus tabs: fill the BONUS SPOTS / PAID SPOTS box
-**Rule:** Each `IW Group Lexus ...` tab has a small yellow box below the comments: col O has the labels `BONUS SPOTS` and `PAID SPOTS`, and col P has the counts for the month. After the split, fill col P: bonus = the number of lines with col N = `BNS`, paid = the number of lines with col N = `COM`. This box is for Lexus only.
+**Rule:** Each `IW Group Lexus ...` tab has a small yellow box below the comments: col O has the labels `BONUS SPOTS` and `PAID SPOTS`, and col P has the counts for the month. After the split, fill col P: bonus = the number of lines with col N = `BNS`, paid = the number of lines with col N = `COM`. This box is for Lexus only. Lee confirmed on 2026-12-02 that it is a simple count of `COM` and `BNS` lines; a makegood line is counted by its type like any other line.
 **Why:** Lee asked for this on 2026-12-02. In the first split test the boxes kept the counts of last month or of the tab they were copied from (for example bonus 8 / paid 36 on four tabs).
 **How to apply:** In each split, for each Lexus tab (find the box by its labels; a new tab gets the box from its sibling). The prototype writes `=COUNTIF(N<first>:N<last>,"BNS")` and `=COUNTIF(...,"COM")`, so the counts stay correct if Lee removes a line. Check that bonus + paid = the number of lines; if not (another line type in the tab), stop and report it to Lee. Script: `scripts/affidavit_split_prototype/lexus_tally.ps1`.
