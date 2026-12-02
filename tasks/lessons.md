@@ -47,3 +47,9 @@ Rules derived from corrections during development. Review at session start.
 **Rule:** After the split, set the spot rows of each regular affidavit tab to row height 45. Worldlink tabs stay at 15.
 **Why:** Lee stated this on 2026-12-02. Lee does a final pass on each workbook and makes rows smaller by hand where necessary, but all regular affidavits must start at 45.
 **How to apply:** Each month, as part of the regular split (spot rows only: the rows between the label row and the Subtotals row). Do not change the pink demand-billed tabs.
+
+
+## NKB affidavit comes from the 4-week or 5-week template, not from MASTER
+**Rule:** Each month the book needs one NKB (Shop LC overnight programming) affidavit. Count the weeks in the broadcast month. Copy the template tab `NKB - 4 WEEK` or `NKB - 5 WEEK` (the last tabs of the book) into the regular affidavits, in alphabetical position (in 2611: after `McHale Media`). In the copy, set the dates in col B of the five lines (rows 13-17) to the 15th of the billing month, set L7 (Billing Cycle) to the 15th and L9 (Billing Date) to the last day of the month. Do not change the rates or the two template tabs.
+**Why:** Lee explained this on 2026-12-02. NKB has no lines in MASTER, so the first split test deleted last month's NKB tab as a tab with no lines and made no new one. November 2026 is a five-week broadcast month (Oct 26 - Nov 29), so Lee copied `NKB - 5 WEEK`.
+**How to apply:** As part of the regular split: remove last month's NKB copy (name ends in `(2)`), then make the new copy from the correct template. Excel names the copy `NKB - 5 WEEK (2)`; keep that name.
