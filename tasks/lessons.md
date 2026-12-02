@@ -83,3 +83,9 @@ Rules derived from corrections during development. Review at session start.
 **Rule:** Name an Admerasia tab for its advertiser, not always `McD`. Bill code `Admerasia Inc.:McDonald's` gives `Admerasia - McD ...`; bill code `Admerasia Inc.:Seoul Medical Group` gives `Admerasia - SMG ...` (for example `Admerasia - SMG 1SE 2610`, `Admerasia - SMG 2SE 2610`). Get the advertiser from the part of col A after the colon. The advertiser header (L3) must agree with it.
 **Why:** Lee reported on 2026-12-02 that the first split test named the two Seoul Medical Group tabs (contracts 3066 and 3067) as `McD`, because the names came from a McDonald's sibling tab. Lee renamed them by hand.
 **How to apply:** In each split, when a new Admerasia tab gets its name. The customer order ref also shows the advertiser (`01-SMG-2610VT` against `07-MD10-2611VT`). Interpretation (not confirmed by Lee): the name pattern is `Admerasia - <advertiser> <order number><market letters> <YYMM>`, with the number and YYMM from the customer ref. A new Admerasia advertiser gets its own short code; ask Lee for it.
+
+
+## EDI invoice tabs have row height 15
+**Rule:** An affidavit that is billed as an EDI invoice keeps row height 15 on its spot rows, not 45. BVK is an EDI client. This is an exception to the lesson "Affidavit row heights: regular 45, Worldlink 15".
+**Why:** Lee reported on 2026-12-02 that the first split test set the BVK tab to 45 with the other regular tabs.
+**How to apply:** In each split, when the row heights are set. Known EDI clients: BVK. Ask Lee for the full list of EDI clients; add each one here when Lee names it. Do not guess which tabs are EDI.
