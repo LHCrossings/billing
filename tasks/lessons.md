@@ -107,3 +107,9 @@ Rules derived from corrections during development. Review at session start.
 **Rule:** Name a Daviselen tab `Daviselen <market> <advertiser> <estimate>`, for example `Daviselen DC McD 73`, `Daviselen SoCal Toyota 1514`, `Daviselen WA McD 57`. The estimate is in the Etere customer order ref (`Est 57, Order 32893`). Do not use the fallback name `Daviselen <contract>` when the client has sibling tabs with a different advertiser or market.
 **Why:** In the first split test (2026-12-02) the Western Washington McDonald's order (contract 3184, estimate 57) got the fallback name `Daviselen 3184`. Lee approved the rename to `Daviselen WA McD 57`.
 **How to apply:** In each split, when a new Daviselen tab gets its name. Market words seen: `DC` (WDC), `SoCal` (LAX), `WA` (SEA).
+
+
+## Gauger Shea Homes tab names: `Gauger Shea <order number>`
+**Rule:** Name a Gauger + Associates / Shea Homes tab `Gauger Shea <order number>`, for example `Gauger Shea 90658` and `Gauger Shea 90659`. The order number is the estimate in col O of the lines; it is also in the Etere customer order ref (`Order 90658`).
+**Why:** Lee changed the Gauger tab names to this format on 2026-12-02 during the final pass of the 2611 test book.
+**How to apply:** In each split, when a Gauger Shea Homes tab gets its name; rename a kept tab that has an older name format.
