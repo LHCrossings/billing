@@ -182,3 +182,9 @@ Lee approved on 2026-12-02 that the split does these steps. (a), (b) and (d): al
 **Rule:** (1) The spot rows of the `RWNYC` airtime tab have row height 15. (2) The header block of a production (`PROD`) tab (client, contact, address, phone, email) is the same as the header block of the airtime tab of the same client. Copy it from the airtime tab when the PROD tab is made.
 **Why:** Lee stated both on 2026-12-02 during the final pass of the 2611 test book. `RWNYC PROD` was a new tab and did not have the address block of `RWNYC`; Lee added it by hand.
 **How to apply:** In each split. Exceptions to row height 45 so far: EDI tabs (not `RPM Muckleshoot`), `Impact Mktg BVFL`, Intertrend CA Lottery, `McHale Media`, `RWNYC`. A production tab stays at 45. When a client has no airtime tab in the month, report the PROD tab to Lee for the address.
+
+
+## RPM Muckleshoot: col H is wider
+**Rule:** On the `RPM Muckleshoot` tab, col H (the spot name) must be wide enough to show the full spot names. Lee set it to about 42.3 in the 2611 test book (it was about 34.6). A kept tab keeps its column widths; do not make col H narrower in the split.
+**Why:** Lee stated this on 2026-12-02 during the final pass. This affidavit is sent as a PDF and as EDI, so its appearance matters (it is also the EDI exception at row height 45).
+**How to apply:** In each split: do not change column widths on kept tabs. In general, after the lines are placed, a col H that cuts off spot names is a thing to report to Lee; do not set widths on other tabs without Lee's rule for that tab.
