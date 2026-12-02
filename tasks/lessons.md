@@ -113,3 +113,9 @@ Rules derived from corrections during development. Review at session start.
 **Rule:** Name a Gauger + Associates / Shea Homes tab `Gauger Shea <order number>`, for example `Gauger Shea 90658` and `Gauger Shea 90659`. The order number is the estimate in col O of the lines; it is also in the Etere customer order ref (`Order 90658`).
 **Why:** Lee changed the Gauger tab names to this format on 2026-12-02 during the final pass of the 2611 test book.
 **How to apply:** In each split, when a Gauger Shea Homes tab gets its name; rename a kept tab that has an older name format.
+
+
+## Airtime affidavit comments come from the Etere contract note; production tabs keep the standard text
+**Rule:** For an airtime (not production) affidavit, the comments box is the Etere contract note (`CONTRATTITESTATA.NOTE`, key `ID_CONTRATTITESTATA` = contract number). A production (`PROD`) tab has no contract; it keeps the standard production text ("The above charges are for production only...").
+**Why:** Lee stated this on 2026-12-02 for the H&L Partners Toyota tabs: "for airtime (non production) the notes field from Etere is what we want". In the first split test the two 13938 tabs showed `Toyota_2026 September ACM TV` from an old tab; Etere had `Toyota_2026 November ACM TV`. Lee corrected them by hand.
+**How to apply:** In each split. Confirmed by Lee for Admerasia, Daviselen and H&L Partners; Worldlink has its own lesson (MA and Tatari notes are traffic instructions and are not copied). Interpretation (not confirmed by Lee): the rule applies to all regular airtime tabs. Until Lee confirms it for a client, write the note and show Lee the old and the new text for that tab.
