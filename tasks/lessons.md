@@ -23,3 +23,9 @@ Rules derived from corrections during development. Review at session start.
 **Rule:** When you distribute SCRATCH lines into affidavit tabs, always do the steps in this order: (1) put the sorted lines for the contract into the tab, (2) set L5 to the estimate of those lines (`=O13`), (3) set L10 to the contract number of those lines (`=AB13`).
 **Why:** Lee stated this on 2026-12-02 after the first Worldlink split test on the 2611 book. The header must come from the lines in the tab, not from last month's values. (Lee said "the correct affidavit" for L10; L10 is the Contract Number cell, so this is read as the contract number.)
 **How to apply:** Each time the split runs, for each tab. Worldlink rules from the same session: tabs for the Dallas market start with `TAC` and use The Asian Channel template; a contract with no tab gets a new tab; a tab with no lines this month is deleted. Work on a copy of the book with Excel automation, not on the original.
+
+
+## Worldlink affidavit comments come from the Etere contract note
+**Rule:** After the split, fill the comments box (the merged cell in col B below the `COMMENTS` label) from `CONTRATTITESTATA.NOTE` for the contract in the tab. DD and TAC tabs: copy the note exactly; on TAC tabs add a blank line and `THE ASIAN CHANNEL` after it. MA and Tatari tabs: do not change the comments box.
+**Why:** Lee approved this on 2026-12-02 (2611 book). The MA and Tatari notes in Etere are traffic instructions (spot separation), not text for the client. Lee also confirmed that L10 holds the contract number.
+**How to apply:** Each month, as the last step of the Worldlink split. Show Lee the old and new text for each tab.
