@@ -71,3 +71,9 @@ Rules derived from corrections during development. Review at session start.
 **Rule:** The Estimate header of an affidavit is the Etere customer order ref (`CONTRATTITESTATA.CUSTOMERREF`) for the contract of the tab. Use the estimate from the lines (`=O13`) only when Etere has no customer ref. Do not overwrite text that Lee typed on a kept tab.
 **Why:** Lee confirmed on 2026-12-02 that the customer order ref is the better source ("a better gauge"), for all clients and not only Admerasia. Where the value in Etere is not what the header must show, Lee corrects it and reports back, so the source can be corrected.
 **How to apply:** In each split, for new tabs and for tabs with a new contract number. This replaces rule (2) of the lesson before this one, which named Admerasia only.
+
+
+## Ntooitive customer order ref is client coding - use it exactly
+**Rule:** For Ntooitive (LA Care Health Plan) the Etere customer order ref is a code that the client asked for, for example `Crossings TV - TV - LAC` and `Crossings TV - TV - DNSP`. Put it in the Estimate header exactly as Etere has it. Do not "correct" it to agree with the estimate in the lines (`LACC`).
+**Why:** Lee confirmed on 2026-12-02 that `LAC` is correct after it was reported as a possible truncation.
+**How to apply:** In general, a customer order ref that looks unusual is not an error by itself. Report it one time; after Lee confirms it, do not report it again.
