@@ -119,3 +119,9 @@ Rules derived from corrections during development. Review at session start.
 **Rule:** For an airtime (not production) affidavit, the comments box is the Etere contract note (`CONTRATTITESTATA.NOTE`, key `ID_CONTRATTITESTATA` = contract number). A production (`PROD`) tab has no contract; it keeps the standard production text ("The above charges are for production only...").
 **Why:** Lee stated this on 2026-12-02 for the H&L Partners Toyota tabs: "for airtime (non production) the notes field from Etere is what we want". In the first split test the two 13938 tabs showed `Toyota_2026 September ACM TV` from an old tab; Etere had `Toyota_2026 November ACM TV`. Lee corrected them by hand.
 **How to apply:** In each split. Confirmed by Lee for Admerasia, Daviselen and H&L Partners; Worldlink has its own lesson (MA and Tatari notes are traffic instructions and are not copied). Interpretation (not confirmed by Lee): the rule applies to all regular airtime tabs. Until Lee confirms it for a client, write the note and show Lee the old and the new text for that tab.
+
+
+## Harrah's tab names: `Harrah's NorCal` and `Harrah's PROD`
+**Rule:** Name the Harrah's Northern California airtime tab `Harrah's NorCal` and its production tab `Harrah's PROD`. Do not put the contract number in the name.
+**Why:** In the first split test (2611 book) the tabs got the fallback names `Harrah's 3231` and `Harrah's 3231 PROD`. Lee renamed them on 2026-12-02 during the final pass.
+**How to apply:** In each split. In general, Lee's tab names are a short description of the client (and of the market, advertiser or estimate when one client has more than one tab). `<name> <contract>` is the last fallback only; for a direct client with one airtime tab, a short client name is better than the contract number.
