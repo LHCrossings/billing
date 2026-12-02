@@ -77,3 +77,9 @@ Rules derived from corrections during development. Review at session start.
 **Rule:** For Ntooitive (LA Care Health Plan) the Etere customer order ref is a code that the client asked for, for example `Crossings TV - TV - LAC` and `Crossings TV - TV - DNSP`. Put it in the Estimate header exactly as Etere has it. Do not "correct" it to agree with the estimate in the lines (`LACC`).
 **Why:** Lee confirmed on 2026-12-02 that `LAC` is correct after it was reported as a possible truncation.
 **How to apply:** In general, a customer order ref that looks unusual is not an error by itself. Report it one time; after Lee confirms it, do not report it again.
+
+
+## Admerasia tab names use the advertiser: McD or SMG
+**Rule:** Name an Admerasia tab for its advertiser, not always `McD`. Bill code `Admerasia Inc.:McDonald's` gives `Admerasia - McD ...`; bill code `Admerasia Inc.:Seoul Medical Group` gives `Admerasia - SMG ...` (for example `Admerasia - SMG 1SE 2610`, `Admerasia - SMG 2SE 2610`). Get the advertiser from the part of col A after the colon. The advertiser header (L3) must agree with it.
+**Why:** Lee reported on 2026-12-02 that the first split test named the two Seoul Medical Group tabs (contracts 3066 and 3067) as `McD`, because the names came from a McDonald's sibling tab. Lee renamed them by hand.
+**How to apply:** In each split, when a new Admerasia tab gets its name. The customer order ref also shows the advertiser (`01-SMG-2610VT` against `07-MD10-2611VT`). Interpretation (not confirmed by Lee): the name pattern is `Admerasia - <advertiser> <order number><market letters> <YYMM>`, with the number and YYMM from the customer ref. A new Admerasia advertiser gets its own short code; ask Lee for it.
