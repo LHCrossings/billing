@@ -101,3 +101,9 @@ Rules derived from corrections during development. Review at session start.
 **Rule:** For each Daviselen tab (McD and SoCal Toyota), the comments box is the Etere contract note (`CONTRATTITESTATA.NOTE`, key `ID_CONTRATTITESTATA` = contract number) with each piece on its own line: Order, CLIENT, PRODUCT, ESTIMATE, CPE. Split at semicolons and at line breaks. This is the same rule as for Admerasia.
 **Why:** Lee stated this on 2026-12-02. In the first split test, the five new Daviselen tabs kept the comments of the tab they were copied from: one line with semicolons, and with last month's order and estimate (for example Order 31899 / estimate 1500 on the tab for estimate 1514). The Etere notes for the November contracts already had one piece per line and the correct order numbers.
 **How to apply:** In each split, for new and kept Daviselen tabs. Always take the text from Etere for the contract of the tab; do not reformat the old text in the tab, because it can be for a different order.
+
+
+## Daviselen tab names: market, advertiser, estimate
+**Rule:** Name a Daviselen tab `Daviselen <market> <advertiser> <estimate>`, for example `Daviselen DC McD 73`, `Daviselen SoCal Toyota 1514`, `Daviselen WA McD 57`. The estimate is in the Etere customer order ref (`Est 57, Order 32893`). Do not use the fallback name `Daviselen <contract>` when the client has sibling tabs with a different advertiser or market.
+**Why:** In the first split test (2026-12-02) the Western Washington McDonald's order (contract 3184, estimate 57) got the fallback name `Daviselen 3184`. Lee approved the rename to `Daviselen WA McD 57`.
+**How to apply:** In each split, when a new Daviselen tab gets its name. Market words seen: `DC` (WDC), `SoCal` (LAX), `WA` (SEA).
